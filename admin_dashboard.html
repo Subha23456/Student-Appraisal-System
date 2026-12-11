@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; }
+table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+th { background-color: #f4f4f4; }
+.action-btn { padding: 5px 10px; margin: 2px; cursor: pointer; border: none; border-radius: 5px; }
+.edit-btn { background-color: #4CAF50; color: white; }
+.delete-btn { background-color: #f44336; color: white; }
+</style>
+</head>
+<body>
+
+<h2>Admin Dashboard - Student Details</h2>
+<table>
+<thead>
+<tr>
+<th>Reg No</th>
+<th>Name</th>
+<th>Department</th>
+<th>CGPA</th>
+<th>Achievements</th>
+<th>Certificates</th>
+<th>Non-Academic Score</th>
+<th>Hackathon Score</th>
+<th>Internship Score</th>
+<th>Remarks</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="studentData">
+<!-- Data will load here -->
+</tbody>
+</table>
+
+<script>
+async function loadStudents() {
+    const response = await fetch('backend/fetch_students.php');
+    const students = await response.json();
+    const tbody = document.getElementById('studentData');
+    tbody.innerHTML = '';
+
+    students.forEach(stu => {
+        const row = `
+        <tr>
+            <td>${stu.reg_no}</td>
+            <td>${stu.name}</td>
+            <td>${stu.department}</td>
+            <td>${stu.cgpa}</td>
+            <td>${stu.achievements}</td>
+            <td>${stu.certificates ? `<a href="uploads/${stu.certificates}" target="_blank">View</a>` : 'No file'}</td>
+            <td>${stu.non_academic_score || '-'}</td>
+            <td>${stu.hackathon_score || '-'}</td>
+            <td>${stu.internship_score || '-'}</td>
+            <td>${stu.remarks || ''}</td>
+            <td>
+                <button class="action-btn edit-btn" onclick="editStudent(${stu.id}, ${stu.cgpa}, '${stu.remarks}')"><i class="fa fa-pen"></i></button>
+                <button class="action-btn delete-btn" onclick="deleteStudent(${stu.id})"><i class="fa fa-trash"></i></button>
+            </td>
+        </tr>`;
+        tbody.innerHTML += row;
+    });
+}
+
+function editStudent(id, cgpa, remarks){
+    let newCgpa = prompt("Enter CGPA:", cgpa);
+    let newRemarks = prompt("Enter Remarks:", remarks);
+
+    if(newCgpa != null && newRemarks != null){
+        fetch('backend/edit_student.php', {
+            method: 'POST',
+            headers: {'Content-Type':'application/x-www-form-urlencoded'},
+            body: `id=${id}&cgpa=${newCgpa}&remarks=${newRemarks}`
+        })
+        .then(res => res.json())
+        .then(data => { if(data.status==='success') loadStudents(); });
+    }
+}
+
+function deleteStudent(id){
+    if(confirm("Are you sure to delete?")){
+        fetch('backend/delete_student.php', {
+            method: 'POST',
+            headers: {'Content-Type':'application/x-www-form-urlencoded'},
+            body: `id=${id}`
+        })
+        .then(res => res.json())
+        .then(data => { if(data.status==='success') loadStudents(); });
+    }
+}
+
+loadStudents();
+</script>
+
+</body>
+</html>

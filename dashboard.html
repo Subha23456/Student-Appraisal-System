@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #74ebd5, #acb6e5);
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: rgba(20, 20, 40, 0.9);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+  transition: all 0.3s ease;
+}
+.sidebar h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 22px;
+  color: #00e0ff;
+  letter-spacing: 1px;
+}
+.sidebar a {
+  text-decoration: none;
+  color: #fff;
+  padding: 14px 25px;
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  transition: background 0.3s ease, transform 0.2s;
+}
+.sidebar a i {
+  margin-right: 10px;
+  color: #00e0ff;
+}
+.sidebar a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(5px);
+}
+
+/* Dropdown */
+.dropdown {
+  cursor: pointer;
+}
+.submenu {
+  display: none;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.2);
+}
+.submenu a {
+  padding-left: 40px;
+  font-size: 15px;
+}
+.dropdown.active .submenu {
+  display: flex;
+}
+
+/* Content */
+.content {
+  flex-grow: 1;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+  padding: 20px;
+  overflow-y: auto;
+  animation: fadeIn 0.8s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 15px;
+  animation: slideUp 0.8s ease;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <h2><i class="fa fa-user-graduate"></i> Student Panel</h2>
+  <a href="#" onclick="loadPage('/home')"><i class="fa fa-home"></i> Home</a>
+  <a href="#" onclick="loadPage('/profile')"><i class="fa fa-user"></i> Profile</a>
+
+  <div class="dropdown" onclick="toggleDropdown(this)">
+    <a><i class="fa fa-book"></i> Student Corner <i class="fa fa-caret-down" style="margin-left:auto;"></i></a>
+    <div class="submenu">
+      <a href="#" onclick="loadPage('/basic_details')">Basic Details</a>
+      <a href="#" onclick="loadPage('/academic')">Academic Details</a>
+      <a href="#" onclick="loadPage('/nonacademic')">Non Academic</a>
+    </div>
+  </div>
+
+  <a href="#" onclick="loadPage('/career_path')"><i class="fa fa-briefcase"></i> Career Path</a>
+  <a href="#" onclick="logout()"><i class="fa fa-sign-out-alt"></i> Logout</a>
+</div>
+
+<!-- Main Content -->
+<div class="content">
+  <iframe id="mainFrame" src="/home"></iframe>
+</div>
+
+<script>
+function toggleDropdown(el) {
+  el.classList.toggle('active');
+}
+
+function loadPage(route) {
+  document.getElementById('mainFrame').src = route;
+}
+
+function logout() {
+  alert("You have logged out successfully!");
+  window.location.href = "/";
+}
+</script>
+</body>
+</html> 

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Non-Academic Details Dashboard</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+    margin: 0;
+}
+.container {
+    width: 80%;
+    margin: 60px auto;
+}
+h2 {
+    text-align: center;
+    color: #333;
+}
+.card-grid {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+.card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 24px 32px;
+    box-shadow: 0 2px 8px #0001;
+    cursor: pointer;
+    width: 220px;
+    text-align: center;
+    transition: box-shadow .2s;
+}
+.card:hover { box-shadow: 0 6px 24px #0002; }
+
+.form-modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+.form-content {
+    background: #fff;
+    padding: 32px;
+    border-radius: 10px;
+    min-width: 360px;
+    box-shadow: 0 2px 16px #0003;
+    position: relative;
+}
+.close-btn {
+    position: absolute;
+    top: 10px; right: 15px;
+    cursor: pointer;
+    color: #888;
+    font-size: 24px;
+}
+.form-row { margin-bottom: 15px; }
+.form-row label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+.form-row input, .form-row select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+.submit-btn {
+    background: #4268f6;
+    color: #fff;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.submit-btn:hover { background:#2f4de4; }
+
+.table-container {
+    margin-top: 40px;
+    overflow-x:auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 2px 10px #0001;
+}
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+th { background: #4268f6; color: #fff; }
+button.edit, button.delete {
+    padding: 6px 12px;
+    margin-right:5px;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+    color:#fff;
+}
+button.edit { background:#f1c40f; }
+button.delete { background:#e74c3c; }
+p { text-align:center; color:#666; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Non-Academic Details</h2>
+    <div class="card-grid">
+        <div class="card" id="nssCard">NSS<br><span style="font-size:0.9em;color:#888;">Max 5 Marks</span></div>
+        <div class="card" id="extCard">Extension<br><span style="font-size:0.9em;color:#888;">Max 5 Marks</span></div>
+        <div class="card" id="sportsCard">Sports<br><span style="font-size:0.9em;color:#888;">Max 30 Marks</span></div>
+    </div>
+
+    <div id="dataTable" class="table-container"></div>
+</div>
+
+<!-- Modal -->
+<div id="formModal" class="form-modal">
+    <div class="form-content" id="formContainer">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <div id="formBody"></div>
+    </div>
+</div>
+
+<script>
+let data = [];
+let editIndex = null;
+
+// ---------- Modal Handling ----------
+function openModal(type, index=null) {
+    editIndex = index;
+    const modal = document.getElementById('formModal');
+    const formBody = document.getElementById('formBody');
+    let item = index !== null ? data[index] : {};
+    let html = '';
+
+    if(type === 'NSS') {
+        html = `
+        <h3>${index !== null ? 'Edit' : 'Add'} NSS Activity</h3>
+        <form onsubmit="return submitForm(event, 'NSS')">
+            <div class="form-row">
+                <label>Activity Name</label>
+                <input name="activity" required value="${item.activity || ''}">
+            </div>
+            <div class="form-row">
+                <label>Count</label>
+                <input type="number" name="count" min="1" max="5" value="${item.count || 1}" required>
+            </div>
+            <button class="submit-btn" type="submit">${index !== null ? 'Update' : 'Save'}</button>
+        </form>`;
+    } else if(type === 'Extension') {
+        html = `
+        <h3>${index !== null ? 'Edit' : 'Add'} Extension Activity</h3>
+        <form onsubmit="return submitForm(event, 'Extension')">
+            <div class="form-row">
+                <label>Activity Name</label>
+                <input name="activity" required value="${item.activity || ''}">
+            </div>
+            <div class="form-row">
+                <label>Count</label>
+                <input type="number" name="count" min="1" max="2" value="${item.count || 1}" required>
+            </div>
+            <button class="submit-btn" type="submit">${index !== null ? 'Update' : 'Save'}</button>
+        </form>`;
+    } else if(type === 'Sports') {
+        html = `
+        <h3>${index !== null ? 'Edit' : 'Add'} Sports Details</h3>
+        <form onsubmit="return submitForm(event, 'Sports')">
+            <div class="form-row">
+                <label>Event Name</label>
+                <input name="event" required value="${item.event || ''}">
+            </div>
+            <div class="form-row">
+                <label>Level</label>
+                <select name="level" required>
+                    <option value="International" ${item.level==='International'?'selected':''}>International</option>
+                    <option value="National" ${item.level==='National'?'selected':''}>National</option>
+                    <option value="State" ${item.level==='State'?'selected':''}>State</option>
+                    <option value="Zonal" ${item.level==='Zonal'?'selected':''}>Zonal</option>
+                </select>
+            </div>
+            <button class="submit-btn" type="submit">${index !== null ? 'Update' : 'Save'}</button>
+        </form>`;
+    }
+
+    formBody.innerHTML = html;
+    modal.style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById('formModal').style.display = 'none';
+}
+
+// ---------- Save / Update ----------
+function submitForm(e, type) {
+    e.preventDefault();
+    const f = e.target;
+    let obj = { type };
+
+    if(type === 'NSS' || type === 'Extension') {
+        obj.activity = f.activity.value;
+        obj.count = parseInt(f.count.value);
+        obj.marks = type === 'NSS' ? Math.min(obj.count,5) : Math.min(obj.count * 2.5,5);
+    } else if(type === 'Sports') {
+        obj.event = f.event.value;
+        obj.level = f.level.value;
+        if(obj.level==='International') obj.marks = 30;
+        else if(obj.level==='National') obj.marks = 20;
+        else if(obj.level==='State') obj.marks = 10;
+        else obj.marks = 5;
+    }
+
+    if(editIndex !== null) {
+        data[editIndex] = obj;
+        editIndex = null;
+    } else {
+        data.push(obj);
+    }
+
+    closeModal();
+    renderTable();
+    return false;
+}
+
+// ---------- Render Table ----------
+function renderTable() {
+    const container = document.getElementById('dataTable');
+    if(data.length === 0) {
+        container.innerHTML = "<p>No data available.</p>";
+        return;
+    }
+
+    let html = `<table><tr>
+        <th>Type</th><th>Details</th><th>Marks</th><th>Actions</th>
+    </tr>`;
+    data.forEach((d, i) => {
+        let details = '';
+        if(d.type === 'NSS' || d.type === 'Extension')
+            details = `${d.activity} (Count: ${d.count})`;
+        else
+            details = `${d.event} (${d.level})`;
+        html += `<tr>
+            <td>${d.type}</td>
+            <td>${details}</td>
+            <td>${d.marks}</td>
+            <td>
+                <button class="edit" onclick="openModal('${d.type}', ${i})">Edit</button>
+                <button class="delete" onclick="deleteEntry(${i})">Delete</button>
+            </td>
+        </tr>`;
+    });
+    html += '</table>';
+    container.innerHTML = html;
+}
+
+// ---------- Delete ----------
+function deleteEntry(index) {
+    if(confirm("Delete this entry?")) {
+        data.splice(index, 1);
+        renderTable();
+    }
+}
+
+// ---------- Event Bindings ----------
+document.getElementById('nssCard').onclick = () => openModal('NSS');
+document.getElementById('extCard').onclick = () => openModal('Extension');
+document.getElementById('sportsCard').onclick = () => openModal('Sports');
+
+// Initial Render
+renderTable();
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basic Details & Certificates</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #acb6e5);
+    color: #2c3e50;
+    padding: 20px;
+}
+h1 { text-align: center; margin-bottom: 25px; color: #34495e; }
+
+/* ---------- Form ---------- */
+form {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    margin-bottom: 30px;
+    animation: fadeSlide 0.5s ease forwards;
+}
+form h2 { margin-bottom: 15px; color: #2575fc; display: flex; align-items: center; font-size: 1.5rem;}
+form h2 i { margin-right: 10px; }
+form label { display: block; margin-top: 12px; font-weight: 600; color: #34495e; }
+form input, form select, form button {
+    display: block;
+    margin-top: 6px;
+    padding: 12px;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+form input:focus, form select:focus { border-color: #2575fc; outline: none; }
+form button {
+    margin-top: 18px;
+    background: #2575fc;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+form button i { margin-right: 8px; }
+form button:hover { background: #6a11cb; }
+
+/* ---------- Table ---------- */
+.table-container { margin-top: 20px; overflow-x:auto; }
+table { width: 100%; border-collapse: collapse; min-width: 500px; }
+th, td { padding: 12px 15px; text-align: left; }
+th { background: #2575fc; color: #fff; font-weight: 600; }
+tr:nth-child(even) { background: #f9f9f9; }
+button.edit, button.delete {
+    padding: 5px 10px;
+    margin-right: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: 0.3s ease;
+}
+button.edit { background: #f1c40f; color: #fff; }
+button.delete { background: #e74c3c; color: #fff; }
+button.edit:hover { background: #d4ac0d; }
+button.delete:hover { background: #c0392b; }
+
+/* ---------- Animations ---------- */
+@keyframes fadeSlide { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes rowFade { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+
+/* ---------- Responsive ---------- */
+@media(max-width: 768px){
+    form { width: 95%; }
+}
+</style>
+</head>
+<body>
+
+<div id="basic-details-content">
+    <h1>Student Basic Details</h1>
+    <form id="basicForm">
+        <h2><i class="fa fa-user-graduate"></i> Personal Details</h2>
+        <label><i class="fa fa-user"></i> First Name:</label>
+        <input type="text" name="firstName" required>
+
+        <label><i class="fa fa-user"></i> Last Name:</label>
+        <input type="text" name="lastName" required>
+
+        <label><i class="fa fa-id-badge"></i> Roll Number:</label>
+        <input type="text" name="rollNo" required>
+
+        <label><i class="fa fa-envelope"></i> Email:</label>
+        <input type="email" name="email" required>
+
+        <label><i class="fa fa-phone"></i> Phone Number:</label>
+        <input type="tel" name="phone" required>
+
+        <label><i class="fa fa-venus-mars"></i> Gender:</label>
+        <select name="gender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <label><i class="fa fa-calendar"></i> Date of Birth:</label>
+        <input type="date" name="dob" required>
+
+        <label><i class="fa fa-book"></i> Course:</label>
+        <select name="course">
+            <option value="B.Tech">B.Tech</option>
+            <option value="M.Tech">M.Tech</option>
+            <option value="MBA">MBA</option>
+            <option value="MCA">MCA</option>
+        </select>
+
+        <h2><i class="fa fa-users"></i> Parents Details</h2>
+        <label><i class="fa fa-user"></i> Father Name:</label>
+        <input type="text" name="fatherName" required>
+
+        <label><i class="fa fa-phone"></i> Father Contact:</label>
+        <input type="tel" name="fatherPhone" required>
+
+        <label><i class="fa fa-user"></i> Mother Name:</label>
+        <input type="text" name="motherName" required>
+
+        <label><i class="fa fa-phone"></i> Mother Contact:</label>
+        <input type="tel" name="motherPhone" required>
+
+        <h2><i class="fa fa-file"></i> Certificates Upload</h2>
+        <label><i class="fa fa-file-medical"></i> Birth Certificate:</label>
+        <input type="file" name="birthCert" accept=".pdf,.jpg,.png">
+
+        <label><i class="fa fa-file-invoice-dollar"></i> Income Certificate:</label>
+        <input type="file" name="incomeCert" accept=".pdf,.jpg,.png">
+
+        <label><i class="fa fa-file-alt"></i> Other Certificate:</label>
+        <input type="file" name="otherCert" accept=".pdf,.jpg,.png">
+
+        <button type="submit"><i class="fa fa-plus"></i> Add Student</button>
+    </form>
+
+    <div id="basic-table-container"></div>
+</div>
+
+<script>
+// Data array
+let studentData = [];
+
+// Render Table
+function renderTable() {
+    if(!studentData.length) return '<p>No student details added yet.</p>';
+    let html = '<div class="table-container"><table><tr>';
+    html += '<th>First Name</th><th>Last Name</th><th>Roll No</th><th>Email</th><th>Phone</th><th>Gender</th><th>DOB</th><th>Course</th><th>Father</th><th>Mother</th><th>Certificates</th><th>Actions</th></tr>';
+    studentData.forEach((s, idx)=>{
+        html += `<tr>
+            <td>${s.firstName}</td>
+            <td>${s.lastName}</td>
+            <td>${s.rollNo}</td>
+            <td>${s.email}</td>
+            <td>${s.phone}</td>
+            <td>${s.gender}</td>
+            <td>${s.dob}</td>
+            <td>${s.course}</td>
+            <td>${s.fatherName} (${s.fatherPhone})</td>
+            <td>${s.motherName} (${s.motherPhone})</td>
+            <td>
+                ${s.birthCert? `<a href="${s.birthCert}" target="_blank">Birth</a>` : ''}
+                ${s.incomeCert? `<a href="${s.incomeCert}" target="_blank">Income</a>` : ''}
+                ${s.otherCert? `<a href="${s.otherCert}" target="_blank">Other</a>` : ''}
+            </td>
+            <td>
+                <button class="edit" onclick="editStudent(${idx})"><i class="fa fa-edit"></i></button>
+                <button class="delete" onclick="deleteStudent(${idx})"><i class="fa fa-trash"></i></button>
+            </td>
+        </tr>`;
+    });
+    html += '</table></div>';
+    document.getElementById('basic-table-container').innerHTML = html;
+}
+
+// Add Student
+document.getElementById('basicForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const f = e.target;
+
+    // For demo, we only store file names (for backend, store actual files)
+    const birthCert = f.birthCert.files[0]?.name || '';
+    const incomeCert = f.incomeCert.files[0]?.name || '';
+    const otherCert = f.otherCert.files[0]?.name || '';
+
+    studentData.push({
+        firstName: f.firstName.value,
+        lastName: f.lastName.value,
+        rollNo: f.rollNo.value,
+        email: f.email.value,
+        phone: f.phone.value,
+        gender: f.gender.value,
+        dob: f.dob.value,
+        course: f.course.value,
+        fatherName: f.fatherName.value,
+        fatherPhone: f.fatherPhone.value,
+        motherName: f.motherName.value,
+        motherPhone: f.motherPhone.value,
+        birthCert,
+        incomeCert,
+        otherCert
+    });
+    f.reset();
+    renderTable();
+});
+
+// Delete Student
+function deleteStudent(idx){
+    studentData.splice(idx,1);
+    renderTable();
+}
+
+// Edit Student (prefill form)
+function editStudent(idx){
+    const s = studentData[idx];
+    const f = document.getElementById('basicForm');
+    f.firstName.value = s.firstName;
+    f.lastName.value = s.lastName;
+    f.rollNo.value = s.rollNo;
+    f.email.value = s.email;
+    f.phone.value = s.phone;
+    f.gender.value = s.gender;
+    f.dob.value = s.dob;
+    f.course.value = s.course;
+    f.fatherName.value = s.fatherName;
+    f.fatherPhone.value = s.fatherPhone;
+    f.motherName.value = s.motherName;
+    f.motherPhone.value = s.motherPhone;
+    // Note: File inputs cannot be prefilled for security reasons
+
+    // Remove the old entry on save
+    studentData.splice(idx,1);
+}
+</script>
+
+</body>
+</html>

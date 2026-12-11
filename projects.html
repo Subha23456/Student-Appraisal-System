@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects Entry</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* Body & Background */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fdfbfb, #ebedee);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Blue animated background circles */
+@keyframes float {
+  0%,100% { transform: translateY(0) scale(1); opacity: 1; }
+  50% { transform: translateY(-50px) scale(1.1); opacity: 0.7; }
+}
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(37, 117, 252, 0.25);
+  animation: float 6s ease-in-out infinite;
+  z-index: 0;
+}
+.circle:nth-child(1){ width:100px; height:100px; top:10%; left:15%; animation-delay:0s;}
+.circle:nth-child(2){ width:120px; height:120px; top:40%; left:70%; animation-delay:1s;}
+.circle:nth-child(3){ width:80px; height:80px; top:70%; left:30%; animation-delay:2s;}
+.circle:nth-child(4){ width:150px; height:150px; top:20%; left:85%; animation-delay:3s;}
+.circle:nth-child(5){ width:90px; height:90px; top:80%; left:60%; animation-delay:1.5s;}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 2;
+}
+header h1 {
+  font-size: 32px;
+  color: #2575fc;
+  animation: fadeDown 0.8s ease forwards;
+}
+@keyframes fadeDown {
+  from { transform: translateY(-20px); opacity:0; }
+  to { transform: translateY(0); opacity:1; }
+}
+
+/* Academic Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 2;
+}
+.card {
+  text-align: center;
+  padding: 20px 10px;
+  cursor: pointer;
+  color: #003366;
+  font-weight: 600;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+.card i {
+  font-size: 36px;
+  margin-bottom: 10px;
+  display: block;
+}
+.card h3 { font-size: 16px; margin: 0; }
+.card:hover { transform: translateY(-5px); }
+
+/* Form Card */
+.form-card {
+  background: rgba(255,255,255,0.95);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  max-width: 700px;
+  width: 100%;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 2;
+  animation: fadeIn 1s ease forwards;
+}
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+
+.form-card label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 600;
+  color: #333;
+}
+.form-card select,
+.form-card input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+.form-card button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  background: linear-gradient(90deg, #2575fc, #6a11cb);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.form-card button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+/* Table Card */
+.table-card {
+  background: rgba(255,255,255,0.9);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  max-width: 900px;
+  width: 100%;
+  overflow-x: auto;
+  position: relative;
+  z-index: 2;
+  animation: fadeIn 1s ease forwards;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+th {
+  background: linear-gradient(90deg, #2575fc, #6a11cb);
+  color: #fff;
+  font-weight: 600;
+}
+tr:nth-child(even) { background: #f2f2f2; }
+tr:hover { background: #e0f7ff; transform: scale(1.01); transition: 0.2s; }
+
+/* Action Buttons */
+button.edit, button.delete {
+  padding: 6px 10px;
+  margin-right: 5px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+button.edit { background: #f1c40f; color: #fff; }
+button.delete { background: #e74c3c; color: #fff; }
+
+/* Responsive */
+@media(max-width:768px){ .form-card, .table-card, .grid { width: 95%; } }
+</style>
+</head>
+<body>
+
+<!-- Animated Blue Circles -->
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+<header>
+  <h1><i class="fa fa-folder-open"></i> Projects Entry</h1>
+</header>
+
+<!-- Navigation Cards -->
+<div class="grid">
+  <div class="card" onclick="window.location.href='cgpa.html'"><i class="fa fa-star"></i><h3>CGPA</h3></div>
+  <div class="card" onclick="window.location.href='coding.html'"><i class="fa fa-code"></i><h3>Coding Platform</h3></div>
+  <div class="card" onclick="window.location.href='projects.html'"><i class="fa fa-project-diagram"></i><h3>Projects</h3></div>
+  <div class="card" onclick="window.location.href='hackathon.html'"><i class="fa fa-trophy"></i><h3>Hackathon</h3></div>
+  <div class="card" onclick="window.location.href='workshop_seminar.html'"><i class="fa fa-chalkboard-teacher"></i><h3>Workshop/Seminar</h3></div>
+  <div class="card" onclick="window.location.href='online_course.html'"><i class="fa fa-laptop-code"></i><h3>Online Courses</h3></div>
+  <div class="card" onclick="window.location.href='certification.html'"><i class="fa fa-certificate"></i><h3>Certification</h3></div>
+  <div class="card" onclick="window.location.href='internship.html'"><i class="fa fa-briefcase"></i><h3>Internship</h3></div>
+  <div class="card" onclick="window.location.href='publications.html'"><i class="fa fa-book"></i><h3>Publications</h3></div>
+</div>
+
+<!-- Project Form -->
+<div class="form-card">
+  <form id="projectForm">
+    <label><i class="fa fa-calendar"></i> Year</label>
+    <select name="year" required>
+      <option value="">Select Year</option>
+      <option>Year 1</option><option>Year 2</option><option>Year 3</option><option>Year 4</option>
+    </select>
+
+    <label><i class="fa fa-calendar-alt"></i> Semester</label>
+    <select name="sem" required>
+      <option value="">Select Semester</option>
+      <option>Semester 1</option><option>Semester 2</option><option>Semester 3</option><option>Semester 4</option>
+      <option>Semester 5</option><option>Semester 6</option><option>Semester 7</option><option>Semester 8</option>
+    </select>
+
+    <label><i class="fa fa-pen"></i> Project Title</label>
+    <input type="text" name="title" placeholder="Enter Project Title" required>
+
+    <label><i class="fa fa-users"></i> Team Members</label>
+    <input type="text" name="team" placeholder="Enter Team Members">
+
+    <label><i class="fa fa-tasks"></i> Status</label>
+    <select name="status" required>
+      <option value="">Select Status</option>
+      <option>Proposed</option>
+      <option>Ongoing</option>
+      <option>Completed</option>
+      <option>Published</option>
+    </select>
+
+    <label><i class="fa fa-file-upload"></i> Report Upload</label>
+    <input type="file" name="report" accept=".pdf,.jpg,.png">
+
+    <button type="submit"><i class="fa fa-plus-circle"></i> Add Project</button>
+  </form>
+</div>
+
+<!-- Table -->
+<div class="table-card">
+  <table id="projectTable">
+    <thead>
+      <tr>
+        <th>Year</th>
+        <th>Semester</th>
+        <th>Title</th>
+        <th>Team</th>
+        <th>Status</th>
+        <th>Report</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<script>
+let projectData = [];
+let editIndex = null;
+
+document.getElementById("projectForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const f = e.target;
+  const entry = {
+    year: f.year.value,
+    sem: f.sem.value,
+    title: f.title.value,
+    team: f.team.value,
+    status: f.status.value,
+    report: f.report.files[0] ? f.report.files[0].name : "",
+    reportURL: f.report.files[0] ? URL.createObjectURL(f.report.files[0]) : ""
+  };
+
+  if (editIndex !== null) {
+    projectData[editIndex] = entry;
+    editIndex = null;
+    f.querySelector("button").innerHTML = '<i class="fa fa-plus-circle"></i> Add Project';
+  } else {
+    projectData.push(entry);
+  }
+
+  f.reset();
+  renderTable();
+});
+
+function renderTable() {
+  const tbody = document.querySelector("#projectTable tbody");
+  tbody.innerHTML = "";
+  projectData.forEach((entry, i) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${entry.year}</td>
+      <td>${entry.sem}</td>
+      <td>${entry.title}</td>
+      <td>${entry.team}</td>
+      <td>${entry.status}</td>
+      <td>${entry.report ? `<a href="${entry.reportURL}" target="_blank">View</a>` : '-'}</td>
+      <td>
+        <button class="edit" onclick="editEntry(${i})"><i class="fa fa-edit"></i> Edit</button>
+        <button class="delete" onclick="deleteEntry(${i})"><i class="fa fa-trash"></i> Delete</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function editEntry(i) {
+  const e = projectData[i];
+  const f = document.getElementById("projectForm");
+  f.year.value = e.year;
+  f.sem.value = e.sem;
+  f.title.value = e.title;
+  f.team.value = e.team;
+  f.status.value = e.status;
+  editIndex = i;
+  f.querySelector("button").innerHTML = '<i class="fa fa-edit"></i> Update Project';
+}
+
+function deleteEntry(i) {
+  if (confirm("Are you sure you want to delete this project?")) {
+    projectData.splice(i, 1);
+    renderTable();
+  }
+}
+</script>
+</body>
+</html>

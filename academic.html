@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Academic Details</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated Background Circles */
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 1; }
+      50% { transform: translateY(-50px) scale(1.1); opacity: 0.8; }
+    }
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      animation: float 6s ease-in-out infinite;
+      z-index: 0;
+    }
+    .circle:nth-child(1){ width:100px; height:100px; top:10%; left:15%; animation-delay:0s;}
+    .circle:nth-child(2){ width:120px; height:120px; top:40%; left:70%; animation-delay:1s;}
+    .circle:nth-child(3){ width:80px; height:80px; top:70%; left:30%; animation-delay:2s;}
+    .circle:nth-child(4){ width:150px; height:150px; top:20%; left:85%; animation-delay:3s;}
+    .circle:nth-child(5){ width:90px; height:90px; top:80%; left:60%; animation-delay:1.5s;}
+
+    h2 {
+      text-align: center;
+      color: #003366;
+      margin-bottom: 25px;
+      font-size: 28px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      padding: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Cards without hover effects */
+    .card {
+      text-align: center;
+      padding: 20px 10px;
+      cursor: pointer;
+      color: #003366;
+      font-weight: 600;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      transition: none;
+    }
+    .card i {
+      font-size: 36px;
+      margin-bottom: 10px;
+      display: block;
+      transition: none;
+    }
+    .card h3 { font-size: 18px; margin: 0; }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Background Circles -->
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+
+  <h2><i class="fa fa-graduation-cap"></i> Academic Details</h2>
+
+  <div class="grid">
+    <div class="card" onclick="navigate('cgpa')">
+      <i class="fa fa-star"></i>
+      <h3>CGPA</h3>
+    </div>
+
+    <div class="card" onclick="navigate('coding')">
+      <i class="fa fa-code"></i>
+      <h3>Coding Platform</h3>
+    </div>
+
+    <div class="card" onclick="navigate('projects')">
+      <i class="fa fa-project-diagram"></i>
+      <h3>Project</h3>
+    </div>
+
+    <div class="card" onclick="navigate('hackathon')">
+      <i class="fa fa-trophy"></i>
+      <h3>Hackathon</h3>
+    </div>
+
+    <div class="card" onclick="navigate('workshop_seminar')">
+      <i class="fa fa-chalkboard-teacher"></i>
+      <h3>Workshop / Seminar</h3>
+    </div>
+
+    <div class="card" onclick="navigate('online_course')">
+      <i class="fa fa-laptop-code"></i>
+      <h3>Online Courses</h3>
+    </div>
+
+    <div class="card" onclick="navigate('certification')">
+      <i class="fa fa-certificate"></i>
+      <h3>Certification</h3>
+    </div>
+
+    <div class="card" onclick="navigate('internship')">
+      <i class="fa fa-briefcase"></i>
+      <h3>Internship / Inplant</h3>
+    </div>
+
+    <div class="card" onclick="navigate('publications')">
+      <i class="fa fa-book"></i>
+      <h3>Publications</h3>
+    </div>
+  </div>
+
+  <script>
+    function navigate(page) {
+      // Simple navigation, no “not found” message
+      window.location.href = page;
+    }
+  </script>
+
+</body>
+</html>   

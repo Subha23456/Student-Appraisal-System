@@ -1,0 +1,82 @@
+/* Common layout, body, header, background, grid, form, table, modal styles */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fdfbfb, #ebedee);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Background circles animation */
+@keyframes float {
+  0%,100% { transform: translateY(0) scale(1); opacity: 1; }
+  50% { transform: translateY(-50px) scale(1.1); opacity: 0.7; }
+}
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  animation: float 6s ease-in-out infinite;
+  z-index: 0;
+}
+.circle:nth-child(1){ width:100px; height:100px; top:10%; left:15%; animation-delay:0s;}
+.circle:nth-child(2){ width:120px; height:120px; top:40%; left:70%; animation-delay:1s;}
+.circle:nth-child(3){ width:80px; height:80px; top:70%; left:30%; animation-delay:2s;}
+.circle:nth-child(4){ width:150px; height:150px; top:20%; left:85%; animation-delay:3s;}
+.circle:nth-child(5){ width:90px; height:90px; top:80%; left:60%; animation-delay:1.5s;}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 2;
+}
+header h1 {
+  font-size: 32px;
+  color: #6a11cb;
+  animation: fadeDown 0.8s ease forwards;
+}
+@keyframes fadeDown {
+  from { transform: translateY(-20px); opacity:0; }
+  to { transform: translateY(0); opacity:1; }
+}
+
+/* Cards grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 2;
+}
+.card {
+  text-align: center;
+  padding: 20px 10px;
+  cursor: pointer;
+  color: #003366;
+  font-weight: 600;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+.card i {
+  font-size: 36px;
+  margin-bottom: 10px;
+  display: block;
+}
+.card:hover { transform: translateY(-5px); }
+
+/* Form, Table, Modal – same as before */
+.form-card, .table-card, .modal-content, button, input, select, table, th, td {
+  /* (keep all your original style rules here exactly same) */
+}

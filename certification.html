@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certification Entry</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ------------------ Background Animation ------------------ */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle at 20% 20%, #74ebd5, #ACB6E5);
+  overflow-x: hidden;
+  min-height: 100vh;
+  padding-top: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+body::before {
+  content: "";
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 20%, transparent 70%);
+  animation: moveBG 12s infinite linear;
+  z-index: -1;
+}
+@keyframes moveBG {
+  0% { transform: translate(0,0); }
+  50% { transform: translate(50px,50px); }
+  100% { transform: translate(0,0); }
+}
+
+/* ------------------ Top Navigation Cards ------------------ */
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  position: fixed;
+  top: 20px;
+  width: 100%;
+  z-index: 10;
+}
+.card {
+  width: 140px;
+  height: 100px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 15px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  text-decoration: none;
+  color: #333;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.card i {
+  font-size: 28px;
+  color: #f7971e;
+  margin-bottom: 8px;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* ------------------ Header ------------------ */
+h2 {
+  color: #fff;
+  font-size: 28px;
+  margin-bottom: 25px;
+  text-align: center;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+  animation: fadeDown 1s ease;
+}
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------ Form ------------------ */
+form {
+  width: 90%;
+  max-width: 700px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  animation: slideUp 1s ease;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+form label {
+  font-weight: 600;
+  color: #333;
+}
+form select, form input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 15px;
+  font-size: 15px;
+}
+form button {
+  padding: 12px;
+  border: none;
+  background: linear-gradient(90deg,#f7971e,#ffd200);
+  color: #fff;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+form button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* ------------------ Table ------------------ */
+.table-container {
+  width: 90%;
+  max-width: 900px;
+  margin-top: 30px;
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+th, td {
+  padding: 10px 15px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+th {
+  background: #f7971e;
+  color: #fff;
+}
+tr:nth-child(even) { background: #f2f2f2; }
+button.edit, button.delete, button.view {
+  padding: 5px 10px;
+  margin-right: 5px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #fff;
+}
+button.edit { background: #f1c40f; }
+button.delete { background: #e74c3c; }
+button.view { background: #2980b9; }
+
+/* ------------------ Modal ------------------ */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  max-width: 90%;
+  max-height: 90%;
+  overflow: auto;
+  border-radius: 10px;
+  position: relative;
+}
+.modal-content iframe {
+  width: 100%;
+  height: 500px;
+}
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 18px;
+  cursor: pointer;
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  form, .table-container { width: 95%; }
+}
+</style>
+</head>
+<body>
+
+<!-- Top Navigation Cards -->
+<div class="cards-container">
+  <a href="cgpa.html" class="card"><i class="fa-solid fa-graduation-cap"></i><span>CGPA</span></a>
+  <a href="hackathon.html" class="card"><i class="fa-solid fa-laptop-code"></i><span>Hackathon</span></a>
+  <a href="project.html" class="card"><i class="fa-solid fa-diagram-project"></i><span>Project</span></a>
+  <a href="workshop.html" class="card"><i class="fa-solid fa-chalkboard-teacher"></i><span>Workshop</span></a>
+  <a href="online_course.html" class="card"><i class="fa-solid fa-book-open"></i><span>Online Course</span></a>
+  <a href="certifications.html" class="card"><i class="fa-solid fa-certificate"></i><span>Certifications</span></a>
+</div>
+
+<h2><i class="fa fa-certificate"></i> Certification Entry</h2>
+
+<form id="certForm">
+  <label>Type</label>
+  <select id="typeSelect" name="type" required>
+    <option value="">Select Type</option>
+    <option value="Industry">Industry Certification</option>
+    <option value="Others">Others</option>
+  </select>
+
+  <div id="otherOrgDiv" style="display:none;">
+    <label>Organization Name</label>
+    <input type="text" name="otherOrg" placeholder="Enter Organization Name">
+  </div>
+
+  <label>Title</label>
+  <input type="text" name="title" placeholder="Enter Certificate Title" required>
+
+  <label>Upload Certificate</label>
+  <input type="file" name="certificate" accept=".pdf,.jpg,.png">
+
+  <button type="submit">Add Entry</button>
+</form>
+
+<div class="table-container">
+  <table id="certTable">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Organization</th>
+        <th>Title</th>
+        <th>Certificate</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="certModal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">Close</button>
+    <iframe id="certFrame" src="" frameborder="0"></iframe>
+  </div>
+</div>
+
+<script>
+const typeSelect = document.getElementById('typeSelect');
+const otherOrgDiv = document.getElementById('otherOrgDiv');
+
+typeSelect.addEventListener('change', function(){
+  if(this.value === "Others"){
+    otherOrgDiv.style.display = "block";
+    otherOrgDiv.querySelector('input').required = true;
+  } else {
+    otherOrgDiv.style.display = "none";
+    otherOrgDiv.querySelector('input').required = false;
+  }
+});
+
+let certData = [];
+let editIndex = null;
+
+document.getElementById('certForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const form = e.target;
+  const type = form.type.value;
+  const org = type === "Others" ? form.otherOrg.value : "Industry";
+  const title = form.title.value;
+
+  const fileInput = form.certificate;
+  const fileName = fileInput.files[0] ? fileInput.files[0].name : '';
+  const fileURL = fileInput.files[0] ? URL.createObjectURL(fileInput.files[0]) : '';
+
+  const entry = { type, org, title, certificate: fileName, certURL: fileURL };
+
+  if(editIndex !== null){
+    certData[editIndex] = entry;
+    editIndex = null;
+    form.querySelector('button').textContent = 'Add Entry';
+  } else {
+    certData.push(entry);
+  }
+
+  form.reset();
+  otherOrgDiv.style.display = "none";
+  renderTable();
+});
+
+function renderTable(){
+  const tbody = document.querySelector('#certTable tbody');
+  tbody.innerHTML = '';
+  certData.forEach((entry,index)=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${entry.type}</td>
+      <td>${entry.org}</td>
+      <td>${entry.title}</td>
+      <td>${entry.certificate ? `<button class="view" onclick="viewCertificate(${index})">View</button>` : '-'}</td>
+      <td>
+        <button class="edit" onclick="editEntry(${index})">Edit</button>
+        <button class="delete" onclick="deleteEntry(${index})">Delete</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function editEntry(index){
+  const entry = certData[index];
+  const form = document.getElementById('certForm');
+  form.type.value = entry.type;
+  if(entry.type === "Others"){
+    otherOrgDiv.style.display = "block";
+    otherOrgDiv.querySelector('input').value = entry.org;
+    otherOrgDiv.querySelector('input').required = true;
+  } else {
+    otherOrgDiv.style.display = "none";
+  }
+  form.title.value = entry.title;
+  editIndex = index;
+  form.querySelector('button').textContent = 'Update Entry';
+}
+
+function deleteEntry(index){
+  if(confirm('Are you sure you want to delete this entry?')){
+    certData.splice(index,1);
+    renderTable();
+  }
+}
+
+function viewCertificate(index){
+  const modal = document.getElementById('certModal');
+  const frame = document.getElementById('certFrame');
+  frame.src = certData[index].certURL;
+  modal.style.display = 'flex';
+}
+
+function closeModal(){
+  document.getElementById('certModal').style.display='none';
+}
+</script>
+
+</body>
+</html>

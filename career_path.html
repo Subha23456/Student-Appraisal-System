@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Path</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ---------- Global Styles ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: #f4f7f8;
+    color: #2c3e50;
+    padding: 20px;
+}
+h1 { font-size: 2.2rem; text-align: center; margin-bottom: 25px; color: #34495e; }
+h2 { font-size: 1.6rem; color: #34495e; margin-bottom: 15px; }
+
+/* ---------- Cards ---------- */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+.card {
+    flex: 1 1 150px;
+    max-width: 180px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+    animation: fadeIn 0.6s ease forwards;
+}
+.card i { font-size: 2.5rem; margin-bottom: 12px; }
+.card h3 { font-size: 1.2rem; }
+.card:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.25);
+}
+
+/* ---------- Form ---------- */
+form {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+    animation: fadeSlide 0.5s ease forwards;
+}
+form label {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+    color: #34495e;
+}
+form input, form select, form button {
+    display: block;
+    margin-top: 6px;
+    padding: 10px;
+    width: 100%;      /* full width */
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+form input:focus, form select:focus { border-color: #2575fc; outline: none; }
+form button {
+    margin-top: 15px;
+    background: #2575fc;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+form button:hover { background: #6a11cb; }
+
+/* ---------- Table ---------- */
+.table-container { margin-top: 15px; overflow-x:auto; }
+table { width: 100%; border-collapse: collapse; min-width: 400px; }
+th, td { padding: 10px 12px; text-align: left; }
+th { background: #2575fc; color: #fff; font-weight: 600; }
+tr:nth-child(even) { background: #f9f9f9; }
+tr { animation: rowFade 0.4s ease forwards; }
+button.edit, button.delete {
+    padding: 5px 10px;
+    margin-right: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: 0.3s ease;
+}
+button.edit { background: #f1c40f; color: #fff; }
+button.edit i { margin-right: 4px; }
+button.edit:hover { background: #d4ac0d; }
+button.delete { background: #e74c3c; color: #fff; }
+button.delete i { margin-right: 4px; }
+button.delete:hover { background: #c0392b; }
+
+/* ---------- Animations ---------- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes rowFade {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* ---------- Responsive ---------- */
+@media(max-width: 768px){
+    .cards { flex-direction: column; align-items: center; }
+    .card { width: 80%; max-width: 220px; }
+    form { width: 90%; }
+}
+</style>
+</head>
+<body>
+
+<div id="career-content">
+    <h1>Career Path</h1>
+    <div class="cards">
+        <div class="card" data-type="placement"><i class="fa fa-briefcase"></i><h3>Placement</h3></div>
+        <div class="card" data-type="hss"><i class="fa fa-graduation-cap"></i><h3>HSS</h3></div>
+        <div class="card" data-type="entrepreneurship"><i class="fa fa-lightbulb"></i><h3>Entrepreneurship</h3></div>
+    </div>
+
+    <div id="career-form-container"></div>
+</div>
+
+<script>
+// ---------- Data arrays ----------
+let placementData = [];
+let hssData = [];
+let entrepreneurshipData = [];
+
+// ---------- Render Table ----------
+function renderTable(data, type) {
+    if(!data.length) return '<p>No data available.</p>';
+    let html = '<div class="table-container"><table><tr>';
+    if(type==='placement') html += '<th>Company</th><th>Role</th><th>CTC</th><th>Marks</th><th>Actions</th>';
+    if(type==='hss') html += '<th>Exam</th><th>Score/Details</th><th>Marks</th><th>Actions</th>';
+    if(type==='entrepreneurship') html += '<th>Type</th><th>Name/DIN or Activity</th><th>Date(if activity)</th><th>Marks</th><th>Actions</th>';
+    html += '</tr>';
+    data.forEach((item, idx) => {
+        html += '<tr>';
+        if(type==='placement') html += `<td>${item.company}</td><td>${item.role}</td><td>${item.ctc}</td><td>${item.marks}</td>
+        <td><button class="edit" onclick="editData('${type}', ${idx})"><i class="fa fa-edit"></i>Edit</button>
+        <button class="delete" onclick="deleteData('${type}', ${idx})"><i class="fa fa-trash"></i>Delete</button></td>`;
+        if(type==='hss') html += `<td>${item.exam}</td><td>${item.score}</td><td>${item.marks}</td>
+        <td><button class="edit" onclick="editData('${type}', ${idx})"><i class="fa fa-edit"></i>Edit</button>
+        <button class="delete" onclick="deleteData('${type}', ${idx})"><i class="fa fa-trash"></i>Delete</button></td>`;
+        if(type==='entrepreneurship') html += `<td>${item.subtype}</td><td>${item.name}</td><td>${item.date || '-'}</td><td>${item.marks}</td>
+        <td><button class="edit" onclick="editData('${type}', ${idx})"><i class="fa fa-edit"></i>Edit</button>
+        <button class="delete" onclick="deleteData('${type}', ${idx})"><i class="fa fa-trash"></i>Delete</button></td>`;
+        html += '</tr>';
+    });
+    html += '</table></div>';
+    return html;
+}
+
+// ---------- Load Form ----------
+const container = document.getElementById('career-form-container');
+function loadCareerForm(type){
+    container.innerHTML = '';
+    if(type==='placement'){
+        container.innerHTML = `
+        <h2>Placement Details</h2>
+        <form id="placementForm">
+            <label>Company Name:</label><input type="text" name="company" required>
+            <label>Role:</label><input type="text" name="role" required>
+            <label>CTC Range:</label>
+            <select name="ctc">
+                <option value=">6">>6 LPA</option>
+                <option value="5-6">5-6 LPA</option>
+                <option value="4-5">4-5 LPA</option>
+                <option value="3-4">3-4 LPA</option>
+                <option value="<3"><3 LPA</option>
+            </select>
+            <button type="submit"><i class="fa fa-plus"></i> Add Placement</button>
+        </form>
+        ${renderTable(placementData, 'placement')}`;
+
+        document.getElementById('placementForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            const f = e.target;
+            let marks = f.ctc.value==='>6'?10:f.ctc.value==='5-6'?8:f.ctc.value==='4-5'?7:f.ctc.value==='3-4'?6:5;
+            placementData.push({company:f.company.value, role:f.role.value, ctc:f.ctc.value, marks});
+            loadCareerForm('placement');
+        });
+    }
+    else if(type==='hss'){
+        container.innerHTML = `
+        <h2>HSS Details</h2>
+        <form id="hssForm">
+            <label>Exam:</label>
+            <select name="exam">
+                <option value="GATE">GATE</option>
+                <option value="TANCET">TANCET</option>
+                <option value="IELTS">IELTS</option>
+                <option value="Other">Other</option>
+            </select>
+            <label>Score/Details:</label><input type="text" name="score" required>
+            <button type="submit"><i class="fa fa-plus"></i> Add Exam</button>
+        </form>
+        ${renderTable(hssData, 'hss')}`;
+
+        document.getElementById('hssForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            const f = e.target;
+            hssData.push({exam:f.exam.value, score:f.score.value, marks:5});
+            loadCareerForm('hss');
+        });
+    }
+    else if(type==='entrepreneurship'){
+        container.innerHTML = `
+        <h2>Entrepreneurship Details</h2>
+        <form id="entreForm">
+            <label>Type:</label>
+            <select name="subtype" id="entre-type">
+                <option value="Startup">Startup</option>
+                <option value="Activity">Activity</option>
+            </select>
+            <div id="entre-details">
+                <label>Startup Name:</label><input type="text" name="name" required>
+                <label>DIN Number:</label><input type="text" name="din">
+            </div>
+            <label>Date (if activity):</label><input type="date" name="date">
+            <button type="submit"><i class="fa fa-plus"></i> Add Entry</button>
+        </form>
+        ${renderTable(entrepreneurshipData, 'entrepreneurship')}`;
+
+        const typeSelect = document.getElementById('entre-type');
+        const detailsDiv = document.getElementById('entre-details');
+        typeSelect.addEventListener('change', function(){
+            detailsDiv.innerHTML = this.value==='Startup' 
+                ? `<label>Startup Name:</label><input type="text" name="name" required><label>DIN Number:</label><input type="text" name="din">`
+                : `<label>Activity Name:</label><input type="text" name="name" required>`;
+        });
+
+        document.getElementById('entreForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            const f = e.target;
+            let marks = f.subtype.value==='Startup'?10:1;
+            entrepreneurshipData.push({subtype:f.subtype.value, name:f.name.value, date:f.date.value, marks});
+            loadCareerForm('entrepreneurship');
+        });
+    }
+}
+
+// ---------- Edit & Delete ----------
+function deleteData(type, idx){
+    type==='placement'?placementData.splice(idx,1)
+    :type==='hss'?hssData.splice(idx,1)
+    :entrepreneurshipData.splice(idx,1);
+    loadCareerForm(type);
+}
+
+function editData(type, idx){
+    alert(`Edit functionality: implement modal or form prefill for ${type} index ${idx}`);
+}
+
+// ---------- Card Click ----------
+document.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('click', ()=> loadCareerForm(card.dataset.type));
+});
+</script>
+
+</body>
+</html>

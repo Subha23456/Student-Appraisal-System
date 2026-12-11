@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publications Entry</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg,#74ebd5,#ACB6E5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 10px;
+  min-height: 100vh;
+}
+
+h2 {
+  color: #fff;
+  font-size: 28px;
+  margin-bottom: 25px;
+  text-align: center;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+  opacity: 0;
+  animation: fadeSlideDown 0.8s forwards;
+}
+@keyframes fadeSlideDown {
+  from { transform: translateY(-20px); opacity:0; }
+  to { transform: translateY(0); opacity:1; }
+}
+
+form {
+  width: 90%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  animation: fadeIn 1s 0.3s forwards;
+}
+@keyframes fadeIn { to { opacity:1; } }
+
+label {
+  font-weight: 600;
+  color: #fff;
+}
+
+select, input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+select:focus, input:focus {
+  transform: scale(1.02);
+  box-shadow: 0 0 8px rgba(0,0,0,0.3);
+}
+
+button {
+  padding: 12px;
+  border: none;
+  background: linear-gradient(90deg,#16a085,#1abc9c);
+  color: #fff;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.table-container {
+  width: 90%;
+  max-width: 900px;
+  margin-top: 30px;
+  overflow-x: auto;
+  opacity: 0;
+  animation: fadeIn 1s 0.6s forwards;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 12px;
+  overflow: hidden;
+}
+th, td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+th {
+  background: #16a085;
+  color: #fff;
+}
+tr:nth-child(even) { background: rgba(255,255,255,0.3); }
+tr:hover { background: rgba(255,255,255,0.6); transform: scale(1.01); transition: 0.2s; }
+
+button.edit, button.delete, button.view {
+  padding: 5px 10px;
+  margin-right: 5px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  color: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+button.edit { background: #f1c40f; }
+button.delete { background: #e74c3c; }
+button.view { background: #2980b9; }
+button.edit:hover, button.delete:hover, button.view:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.modal.show { opacity: 1; display: flex; }
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  max-width: 90%;
+  max-height: 90%;
+  overflow: auto;
+  border-radius: 10px;
+  position: relative;
+  transform: scale(0.7);
+  transition: transform 0.3s ease;
+}
+.modal.show .modal-content { transform: scale(1); }
+.modal-content iframe { width: 100%; height: 500px; }
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 18px;
+  cursor: pointer;
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: transform 0.2s ease;
+}
+.close-btn:hover { transform: scale(1.1); }
+
+#subTypeDiv { display: none; }
+
+@media(max-width:768px){
+  form, .table-container { width: 95%; }
+}
+</style>
+</head>
+<body>
+
+<h2><i class="fa fa-book"></i> Publications Entry</h2>
+
+<form id="pubForm">
+  <label>Type</label>
+  <select id="typeSelect" name="type" required>
+    <option value="">Select Type</option>
+    <option value="Journal">Journal</option>
+    <option value="Conference">Conference</option>
+    <option value="Patent">Patent</option>
+    <option value="Copyright">Copyright</option>
+  </select>
+
+  <div id="subTypeDiv">
+    <label id="subTypeLabel">Sub Type</label>
+    <select id="subTypeSelect" name="subType">
+      <!-- Options added dynamically -->
+    </select>
+  </div>
+
+  <label>Title</label>
+  <input type="text" name="title" placeholder="Enter Publication Title" required>
+
+  <label>Organization / Publisher</label>
+  <input type="text" name="org" placeholder="Enter Organization Name" required>
+
+  <label>Upload Certificate</label>
+  <input type="file" name="certificate" accept=".pdf,.jpg,.png">
+
+  <button type="submit">Add Entry</button>
+</form>
+
+<div class="table-container">
+  <table id="pubTable">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Sub Type</th>
+        <th>Title</th>
+        <th>Organization</th>
+        <th>Certificate</th>
+        <th>Marks</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="certModal">
+  <div class="modal-content">
+    <button class="close-btn" onclick="closeModal()">Close</button>
+    <iframe id="certFrame" src="" frameborder="0"></iframe>
+  </div>
+</div>
+
+<script>
+const typeSelect = document.getElementById('typeSelect');
+const subTypeDiv = document.getElementById('subTypeDiv');
+const subTypeSelect = document.getElementById('subTypeSelect');
+let pubData = [];
+let editIndex = null;
+
+typeSelect.addEventListener('change', function(){
+  subTypeSelect.innerHTML = '';
+  const type = this.value;
+  if(type === "Conference"){
+    subTypeDiv.style.display = 'block';
+    subTypeSelect.innerHTML = `<option value="IEEE">IEEE</option><option value="Others">Others</option>`;
+    subTypeSelect.required = true;
+  } else if(type === "Patent"){
+    subTypeDiv.style.display = 'block';
+    subTypeSelect.innerHTML = `<option value="Utility">Utility</option><option value="Design">Design</option>`;
+    subTypeSelect.required = true;
+  } else {
+    subTypeDiv.style.display = 'none';
+    subTypeSelect.required = false;
+  }
+});
+
+function calculateMarks(entry){
+  if(entry.type === "Journal") return 10;
+  if(entry.type === "Conference") return entry.subType === "IEEE" ? 8 : 4;
+  if(entry.type === "Patent") return entry.subType === "Utility" ? 8 : 4;
+  if(entry.type === "Copyright") return 5;
+  return 0;
+}
+
+document.getElementById('pubForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const form = e.target;
+  const type = form.type.value;
+  const subType = form.subType ? form.subType.value : '';
+  const title = form.title.value;
+  const org = form.org.value;
+
+  const fileInput = form.certificate;
+  let fileName = fileInput.files[0] ? fileInput.files[0].name : '';
+  let fileURL = fileInput.files[0] ? URL.createObjectURL(fileInput.files[0]) : '';
+
+  const entry = { type, subType, title, org, certificate: fileName, certURL: fileURL, marks: calculateMarks({type, subType}) };
+
+  if(editIndex !== null){
+    pubData[editIndex] = entry;
+    editIndex = null;
+    form.querySelector('button').textContent = 'Add Entry';
+  } else {
+    pubData.push(entry);
+  }
+
+  form.reset();
+  subTypeDiv.style.display = 'none';
+  renderTable();
+});
+
+function renderTable(){
+  const tbody = document.querySelector('#pubTable tbody');
+  tbody.innerHTML = '';
+  pubData.forEach((entry,index)=>{
+    const tr = document.createElement('tr');
+    tr.style.opacity = 0;
+    tr.innerHTML = `
+      <td>${entry.type}</td>
+      <td>${entry.subType || '-'}</td>
+      <td>${entry.title}</td>
+      <td>${entry.org}</td>
+      <td>${entry.certificate ? `<button class="view" onclick="viewCertificate(${index})">View</button>` : '-'}</td>
+      <td>${entry.marks}</td>
+      <td>
+        <button class="edit" onclick="editEntry(${index})">Edit</button>
+        <button class="delete" onclick="deleteEntry(${index})">Delete</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+    setTimeout(()=>{ tr.style.transition='opacity 0.5s'; tr.style.opacity=1; }, 50);
+  });
+}
+
+function editEntry(index){
+  const entry = pubData[index];
+  const form = document.getElementById('pubForm');
+  form.type.value = entry.type;
+  if(entry.subType){
+    subTypeDiv.style.display = 'block';
+    subTypeSelect.innerHTML = `<option value="${entry.subType}" selected>${entry.subType}</option>`;
+  } else subTypeDiv.style.display = 'none';
+  form.title.value = entry.title;
+  form.org.value = entry.org;
+  editIndex = index;
+  form.querySelector('button').textContent = 'Update Entry';
+}
+
+function deleteEntry(index){
+  if(confirm('Are you sure you want to delete this entry?')){
+    pubData.splice(index,1);
+    renderTable();
+  }
+}
+
+function viewCertificate(index){
+  const modal = document.getElementById('certModal');
+  const frame = document.getElementById('certFrame');
+  frame.src = pubData[index].certURL;
+  modal.classList.add('show');
+}
+
+function closeModal(){
+  const modal = document.getElementById('certModal');
+  modal.classList.remove('show');
+  setTimeout(()=>{ document.getElementById('certFrame').src=''; },300);
+}
+</script>
+
+</body>
+</html>
